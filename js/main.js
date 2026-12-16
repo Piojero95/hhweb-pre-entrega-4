@@ -1,6 +1,12 @@
 // =============================================
-// COTIZADOR MUNI WORK - Pre-Entrega 3: Funciones
+// COTIZADOR MUNI WORK - Pre-Entrega 4: Arrays
 // =============================================
+
+// ---------- DATOS: EL CATÁLOGO ----------
+
+// Array con los productos que se pueden cotizar.
+// Arranca con 5 elementos y se va actualizando más abajo.
+const productosDisponibles = ['campera', 'pantalon', 'botas', 'guantes', 'casco'];
 
 // ---------- FUNCIONES ----------
 
@@ -30,8 +36,14 @@ function pedirCantidad(producto) {
 function obtenerPrecio(producto) {
   if (producto === 'campera') {
     return 150000;
+  } else if (producto === 'jardinero') {
+    return 110000;
   } else if (producto === 'botas') {
     return 90000;
+  } else if (producto === 'buzo') {
+    return 70000;
+  } else if (producto === 'chaleco') {
+    return 45000;
   } else if (producto === 'guantes') {
     return 25000;
   } else {
@@ -51,21 +63,59 @@ const mostrarMensaje = function (mensaje) {
   console.log(mensaje);
 };
 
+// 6) SALIDA - Función declarada que recorre el array con for...of.
+// Arma un texto con un producto por línea y lo muestra.
+function listarCatalogo(lista) {
+  let listado = '--- Catálogo disponible ---\n';
+
+  for (const articulo of lista) {
+    listado = listado + 'Producto: ' + articulo + '\n';
+  }
+
+  listado = listado + 'Total: ' + lista.length + ' productos';
+  mostrarMensaje(listado);
+}
+
+// ---------- ACTUALIZACIÓN DEL CATÁLOGO ----------
+
+// pop: el casco se quedó sin stock. Sale el último elemento y lo guardamos.
+const eliminado = productosDisponibles.pop();
+console.log('Se ha eliminado el elemento: ' + eliminado);
+
+// push: ingresó un producto nuevo, va al final de la lista.
+productosDisponibles.push('chaleco');
+console.log('Se agregó al final: chaleco');
+
+// unshift: el buzo es la novedad de la temporada, va primero.
+productosDisponibles.unshift('buzo');
+console.log('Se agregó al principio: buzo');
+
+// splice: el pantalón se reemplaza por el jardinero.
+// Primero buscamos en qué índice está y después lo reemplazamos.
+const posicionPantalon = productosDisponibles.indexOf('pantalon');
+productosDisponibles.splice(posicionPantalon, 1, 'jardinero');
+console.log('En la posición ' + posicionPantalon + ' el pantalon se reemplazó por jardinero');
+
 // ---------- PROGRAMA PRINCIPAL ----------
 
 let total = 0;
 
 mostrarMensaje('Bienvenido al cotizador de Muni Work.');
+listarCatalogo(productosDisponibles);
 
 let producto = pedirProducto(
-  'Ingrese el producto: campera, botas o guantes. (Escriba ESC para salir)',
+  'Ingrese el producto que quiere cotizar. (Escriba ESC para salir)',
 );
 
 // El ciclo sigue mientras el usuario no escriba ESC ni toque "Cancelar" (prompt devuelve null).
 while (producto !== 'ESC' && producto !== null) {
-  const precio = obtenerPrecio(producto);
+  // includes: verificamos si el producto está en el catálogo.
+  if (productosDisponibles.includes(producto)) {
+    // indexOf: informamos en qué posición del catálogo está.
+    const posicion = productosDisponibles.indexOf(producto);
+    console.log('"' + producto + '" está en el catálogo, en la posición ' + posicion);
 
-  if (precio > 0) {
+    const precio = obtenerPrecio(producto);
     const cantidad = pedirCantidad(producto);
     const subtotal = calcularSubtotal(precio, cantidad);
 
@@ -86,7 +136,7 @@ while (producto !== 'ESC' && producto !== null) {
   }
 
   producto = pedirProducto(
-    'Ingrese otro producto: campera, botas o guantes. (Escriba ESC para salir)',
+    'Ingrese otro producto. (Escriba ESC para salir)',
   );
 }
 
