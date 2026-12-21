@@ -98,46 +98,54 @@ console.log('En la posición ' + posicionPantalon + ' el pantalon se reemplazó 
 
 // ---------- PROGRAMA PRINCIPAL ----------
 
-let total = 0;
+// Todo el programa queda dentro de una función, para poder decidir cuándo arranca.
+function iniciarCotizador() {
+  let total = 0;
 
-mostrarMensaje('Bienvenido al cotizador de Muni Work.');
-listarCatalogo(productosDisponibles);
+  mostrarMensaje('Bienvenido al cotizador de Muni Work.');
+  listarCatalogo(productosDisponibles);
 
-let producto = pedirProducto(
-  'Ingrese el producto que quiere cotizar. (Escriba ESC para salir)',
-);
+  let producto = pedirProducto(
+    'Ingrese el producto que quiere cotizar. (Escriba ESC para salir)',
+  );
 
-// El ciclo sigue mientras el usuario no escriba ESC ni toque "Cancelar" (prompt devuelve null).
-while (producto !== 'ESC' && producto !== null) {
-  // includes: verificamos si el producto está en el catálogo.
-  if (productosDisponibles.includes(producto)) {
-    // indexOf: informamos en qué posición del catálogo está.
-    const posicion = productosDisponibles.indexOf(producto);
-    console.log('"' + producto + '" está en el catálogo, en la posición ' + posicion);
+  // El ciclo sigue mientras el usuario no escriba ESC ni toque "Cancelar" (prompt devuelve null).
+  while (producto !== 'ESC' && producto !== null) {
+    // includes: verificamos si el producto está en el catálogo.
+    if (productosDisponibles.includes(producto)) {
+      // indexOf: informamos en qué posición del catálogo está.
+      const posicion = productosDisponibles.indexOf(producto);
+      console.log('"' + producto + '" está en el catálogo, en la posición ' + posicion);
 
-    const precio = obtenerPrecio(producto);
-    const cantidad = pedirCantidad(producto);
-    const subtotal = calcularSubtotal(precio, cantidad);
+      const precio = obtenerPrecio(producto);
+      const cantidad = pedirCantidad(producto);
+      const subtotal = calcularSubtotal(precio, cantidad);
 
-    total = total + subtotal;
+      total = total + subtotal;
 
-    mostrarMensaje(
-      'Agregaste ' +
-        cantidad +
-        ' ' +
-        producto +
-        '. Subtotal: $' +
-        subtotal +
-        '. Total acumulado: $' +
-        total,
+      mostrarMensaje(
+        'Agregaste ' +
+          cantidad +
+          ' ' +
+          producto +
+          '. Subtotal: $' +
+          subtotal +
+          '. Total acumulado: $' +
+          total,
+      );
+    } else {
+      mostrarMensaje('No tenemos el producto "' + producto + '".');
+    }
+
+    producto = pedirProducto(
+      'Ingrese otro producto. (Escriba ESC para salir)',
     );
-  } else {
-    mostrarMensaje('No tenemos el producto "' + producto + '".');
   }
 
-  producto = pedirProducto(
-    'Ingrese otro producto. (Escriba ESC para salir)',
-  );
+  mostrarMensaje('Cotización terminada. El total a pagar es: $' + total);
 }
 
-mostrarMensaje('Cotización terminada. El total a pagar es: $' + total);
+// El cotizador arranca recién cuando la página terminó de cargar (evento 'load').
+// Si arrancara antes, mientras se cargan los videos de YouTube de la página,
+// Chrome cierra solas las ventanas de prompt y alert y no deja escribir.
+window.addEventListener('load', iniciarCotizador);
